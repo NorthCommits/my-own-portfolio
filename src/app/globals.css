@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/* ─── Font system ──────────────────────────────────────────────────────────── */
+@theme inline {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+/* ─── Design tokens ────────────────────────────────────────────────────────── */
+:root {
+  /* Dark (default) */
+  --background:   #0a0a0a;
+  --bg-subtle:    #111111;
+  --bg-muted:     #191919;
+  --surface:      #1a1a1a;
+  --surface-hover:#222222;
+
+  --foreground:   #eaeaea;
+  --text-muted:   #888888;
+  --text-subtle:  #484848;
+
+  /* Single accent — Swiss vermilion. Swap in one line. */
+  --accent:       #ff3b2f;
+  --accent-dim:   rgba(255, 59, 47, 0.12);
+  --accent-light: #ff3b2f;          /* same in dark; adjusted in .light */
+
+  --border:       rgba(255, 255, 255, 0.07);
+  --border-rule:  rgba(255, 255, 255, 0.10);
+  --border-accent:rgba(255, 59, 47, 0.35);
+
+  --nav-bg:       rgba(10, 10, 10, 0.82);
+
+  --radius-card:  6px;
+  --radius-pill:  4px;
+  --radius-btn:   5px;
+}
+
+.light {
+  --background:   #f7f6f2;
+  --bg-subtle:    #f0efe9;
+  --bg-muted:     #e8e7e0;
+  --surface:      #ededea;
+  --surface-hover:#e4e3df;
+
+  --foreground:   #121212;
+  --text-muted:   #595959;
+  --text-subtle:  #9a9993;
+
+  /* Slightly darker vermilion for paper-bg contrast */
+  --accent:       #d92d22;
+  --accent-dim:   rgba(217, 45, 34, 0.10);
+  --accent-light: #d92d22;
+
+  --border:       rgba(0, 0, 0, 0.08);
+  --border-rule:  rgba(0, 0, 0, 0.12);
+  --border-accent:rgba(217, 45, 34, 0.30);
+
+  --nav-bg:       rgba(247, 246, 242, 0.85);
+}
+
+/* ─── Base ─────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* Display face on all headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  font-feature-settings: "kern" 1;
+}
+
+/* Mono for labels, code, pre */
+code, pre, kbd, samp,
+.font-mono {
+  font-family: var(--font-mono), "Courier New", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tabular numbers everywhere via mono class */
+.tabnum {
+  font-family: var(--font-mono), monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* ─── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-rule); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-subtle); }
+
+/* ─── Focus ────────────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ─── Selection ────────────────────────────────────────────────────────────── */
+::selection {
+  background: var(--accent-dim);
+  color: var(--foreground);
+}
+
+/* ─── Crisp link hovers (underline draws in) ───────────────────────────────── */
+.link-underline {
+  position: relative;
+  text-decoration: none;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.15s ease;
+}
+.link-underline:hover::after { width: 100%; }
+
+/* ─── Section rule ──────────────────────────────────────────────────────────── */
+.section-rule {
+  height: 1px;
+  background: var(--border-rule);
+}
+
+/* ─── Caret blink ───────────────────────────────────────────────────────────── */
+@keyframes caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.caret-blink {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  background: var(--accent);
+  vertical-align: text-bottom;
+  animation: caret-blink 1.1s step-end infinite;
+}
+
+/* ─── Reduced motion ────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+  .caret-blink { animation: none; opacity: 1; }
+}
