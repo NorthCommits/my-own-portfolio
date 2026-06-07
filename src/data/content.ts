@@ -20,7 +20,7 @@ export const positioning = {
 
 Before that, I co-founded TaleTech, an AI animation startup, and grew it to a £1M exit in 13 months. That founder experience shapes how I think about AI engineering: outcomes over elegance, reliability over novelty.
 
-I'm currently completing my MSc in Data Science at the University of Birmingham, where my dissertation on detecting autism-ADHD correlation using neuroimaging data was awarded Outstanding. When I'm not building, I'm researching.`,
+I hold an MSc in Data Science from the University of Birmingham, where my dissertation on detecting autism–ADHD correlation using neuroimaging data was awarded Outstanding. Today I'm an AI/GenAI engineer at Indegene, building agentic systems in production. When I'm not building, I'm researching.`,
 };
 
 export interface Experience {
@@ -293,7 +293,7 @@ export const education = [
   {
     institution: "University of Birmingham",
     degree: "MSc Data Science",
-    period: "Sep 2023 – Sep 2025",
+    period: "Sep 2023 – Sep 2024",
     detail:
       'Dissertation: "Detecting Correlation between Autism and Hyperactivity using Neuroimaging Data" — awarded Outstanding. Supervised by Prof. Eike Ritter; research collaboration with the Centre for Human Brain Health, supervised by Dr. Qamar Natsheh.',
   },
@@ -417,6 +417,63 @@ export const chatStarterChips = [
   "What's his open-source work?",
   "What roles is he looking for?",
   "Walk me through his LLM fine-tuning work.",
+];
+
+export interface Recommendation {
+  quote: string;
+  name: string;
+  title: string;
+  relation: string;
+  source: "linkedin" | "letter";
+  link?: string;
+  featured?: boolean;
+}
+
+export const recommendations: Recommendation[] = [
+  {
+    quote:
+      "A very bright AI/ML engineer with an entrepreneurial, problem-solving mindset. His learning agility makes him stand out in the crowd — a quick learner who executes with excellence and articulates his thought leadership well.",
+    name: "Dr Sangramsinh Pawar",
+    title: "Founder & CEO, Mindwrks Global Technologies",
+    relation: "Mentor · Feb 2025",
+    source: "linkedin",
+    link: "https://linkedin.com/in/swapnilaiengineer",
+    featured: true,
+  },
+  {
+    quote:
+      "Very proficient in coding — he completes even complicated tasks in a short period. His calm personality is perfectly suited to teamwork. Strongly recommend.",
+    name: "Mohammad Hijjawi",
+    title: "AI Engineer & Researcher · Wikimedian",
+    relation: "Collaborator · Jun 2024",
+    source: "linkedin",
+    link: "https://linkedin.com/in/swapnilaiengineer",
+  },
+  {
+    quote:
+      "He completed his degree within the stipulated time and with flying colors. Wishing him every success in his future endeavors.",
+    name: "Annapurani K",
+    title: "Professor, SRM Institute of Science & Technology",
+    relation: "Professor · Apr 2024",
+    source: "linkedin",
+    link: "https://linkedin.com/in/swapnilaiengineer",
+  },
+  {
+    quote:
+      "Strong proficiency in developing and optimizing ComfyUI workflows — streamlining processes and enhancing efficiency. His ability to interpret user requirements and implement practical solutions made him a valuable contributor to our team.",
+    name: "Martin Lippert",
+    title: "CTO, Amaloko AI",
+    relation: "Reference letter · Mar 2025",
+    source: "letter",
+  },
+  {
+    quote:
+      "Hardworking and innovative, he attained high grades in both his MSc thesis and the group-project module. One of the bright data scientists in this field — sharp, fast, and full of ideas. His qualifications and research experience make him an excellent candidate.",
+    name: "Dr. Qamar Natsheh",
+    title: "School of Computer Science, University of Birmingham",
+    relation: "MSc Supervisor · Sep 2024",
+    source: "letter",
+  },
 ];
 
 export const chatFallbackAnswers: Record<string, string> = {

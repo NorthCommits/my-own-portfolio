@@ -56,7 +56,7 @@ export function Contact() {
       <div className="mx-auto px-6" style={{ maxWidth: "1100px" }}>
         <div className="grid md:grid-cols-2 gap-16">
           <div>
-            <SectionHeading index="08" label="Get in touch" title="Let's build something." />
+            <SectionHeading index="09" label="Get in touch" title="Let's build something." />
 
             <p
               className="text-sm mb-10"

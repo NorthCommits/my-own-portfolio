@@ -7,6 +7,7 @@ import { Projects } from "@/components/projects";
 import { Skills } from "@/components/skills";
 import { Writing } from "@/components/writing";
 import { About } from "@/components/about";
+import { Recommendations } from "@/components/recommendations";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
 import { ChatLauncher } from "@/components/chat-launcher";
@@ -26,6 +27,7 @@ export default function Home() {
         <Skills />
         <Writing />
         <About />
+        <Recommendations />
         <Contact />
       </main>
       <Footer />
